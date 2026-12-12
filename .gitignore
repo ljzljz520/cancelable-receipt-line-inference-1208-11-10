@@ -23,3 +23,7 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# generated dataset, logs, and build artifacts
+var/
+native/*.node

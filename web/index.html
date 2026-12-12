@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>票面标注 · 多席推断看板</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">票面标注 · 多席推断看板</div>
+    <div class="toolbar">
+      <label>批量
+        <select id="batch-size">
+          <option value="1">1 张</option>
+          <option value="7" selected>7 张</option>
+          <option value="32">32 张</option>
+        </select>
+      </label>
+      <label>席位
+        <select id="seat-count">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="4" selected>4</option>
+        </select>
+      </label>
+      <button id="run-btn" class="primary">下发批量</button>
+      <button id="cancel-btn" class="danger" disabled>中途取消</button>
+      <span id="task-state" class="state">空闲</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="col col-left">
+      <div class="col-head">
+        <span>样本票面</span>
+        <span id="dataset-count" class="muted"></span>
+      </div>
+      <ul id="receipt-list" class="receipt-list"></ul>
+    </section>
+
+    <section class="col col-mid">
+      <div class="col-head">
+        <span id="viewer-title">原图</span>
+        <span class="muted" id="viewer-meta"></span>
+      </div>
+      <div class="viewer-wrap">
+        <div id="viewer" class="viewer">
+          <img id="receipt-img" alt="receipt" draggable="false">
+          <canvas id="overlay"></canvas>
+        </div>
+        <p id="viewer-hint" class="hint">选择左侧样本，或从右侧点选行以定位。</p>
+      </div>
+    </section>
+
+    <section class="col col-right">
+      <div class="col-head">
+        <span>模型商品行（可点选）</span>
+        <span id="row-count" class="muted"></span>
+      </div>
+      <ol id="row-list" class="row-list"></ol>
+      <div id="result-empty" class="empty">尚未产生结果</div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

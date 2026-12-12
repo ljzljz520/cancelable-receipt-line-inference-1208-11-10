@@ -1,0 +1,14 @@
+{
+  "name": "receipt-seat-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-seat receipt row-detection inference board with clickable boxes and cancellation-safe artifacts",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:native": "bash scripts/build-native.sh",
+    "gen": "node scripts/gen-dataset.js",
+    "start": "node src/server.js",
+    "accept": "node scripts/acceptance.js",
+    "soak": "node scripts/soak.js"
+  }
+}
